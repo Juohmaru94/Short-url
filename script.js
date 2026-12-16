@@ -69,24 +69,22 @@ submitBtn.addEventListener("click", async (e) => {
   btnLabel.textContent = "SHRINKING…";
 
   try {
-    // Send a POST request to the Bitly API to shorten the URL
-    const response = await fetch(`https://api-ssl.bitly.com/v4/shorten`, {
+    // Send a POST request to our Netlify Function, which calls Bitly
+    // server-side (the Bitly token never reaches the browser)
+    const response = await fetch("/.netlify/functions/shorten", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
-        Authorization: "Bearer 21e36b0ae920b7d968e70e26073479e01ddc659d",
       },
       body: JSON.stringify({ long_url: originalUrl }),
     });
 
     // Parse the response as JSON
-    const data = await response.json();
+    const data = await response.json().catch(() => ({}));
 
     if (!response.ok || !data.link) {
       showMessage(
-        data && data.description
-          ? `Bitly error: ${data.description}`
-          : "Could not shorten that URL — please try again",
+        data && data.error ? data.error : "Could not shorten that URL — please try again",
         "warning"
       );
       return;
