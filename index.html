@@ -1,26 +1,79 @@
 <!-- HTML -->
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>URL Shortener</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Chakra+Petch:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <form>
-      <label class="heading" for="url-input">URL Shortener</label>
-      <input type="text" class="url-input" placeholder="Enter URL" />
-      <button type="button" class="submit-btn">Shrink me</button>
-      <div class="warning-message success-message hidden"></div>
-      <div class="short-url-container hidden"></div>
-      <button class="copy-btn hidden" type="button">Copy</button>
-    </form>
+    <!-- Ambient neon backdrop -->
+    <div class="bg-grid" aria-hidden="true"></div>
+    <div class="orb orb-pink" aria-hidden="true"></div>
+    <div class="orb orb-blue" aria-hidden="true"></div>
+    <div class="orb orb-green" aria-hidden="true"></div>
+
+    <main class="shell">
+      <section class="panel">
+        <div class="panel-sheen" aria-hidden="true"></div>
+
+        <header class="panel-header">
+          <span class="chip">LINK&nbsp;FORGE&nbsp;v2.0</span>
+          <h1 class="heading">URL&nbsp;SHORTENER</h1>
+          <p class="tagline">Compress any link into a sleek, shareable beam of light.</p>
+        </header>
+
+        <form class="form" novalidate>
+          <div class="input-group">
+            <label class="input-label" for="url-input">Target URL</label>
+            <div class="input-frame">
+              <span class="input-prefix" aria-hidden="true">&gt;_</span>
+              <input
+                type="text"
+                id="url-input"
+                class="url-input"
+                placeholder="https://your-very-long-link.com/…"
+                autocomplete="off"
+                spellcheck="false"
+              />
+              <span class="input-led" aria-hidden="true"></span>
+            </div>
+          </div>
+
+          <button type="button" class="submit-btn">
+            <span class="btn-label">SHRINK&nbsp;ME</span>
+          </button>
+
+          <div class="warning-message success-message hidden" role="status" aria-live="polite"></div>
+
+          <div class="result-card hidden">
+            <div class="result-card-top">
+              <span class="result-dot dot-pink" aria-hidden="true"></span>
+              <span class="result-dot dot-blue" aria-hidden="true"></span>
+              <span class="result-dot dot-green" aria-hidden="true"></span>
+              <span class="result-title">OUTPUT</span>
+            </div>
+            <div class="result-body">
+              <div class="short-url-container hidden"></div>
+              <button class="copy-btn hidden" type="button">COPY</button>
+            </div>
+          </div>
+        </form>
+
+        <footer class="panel-footer">
+          <span class="footer-line" aria-hidden="true"></span>
+          <span class="footer-text">NEON&nbsp;CORE&nbsp;·&nbsp;CHROME&nbsp;DIVISION</span>
+          <span class="footer-line" aria-hidden="true"></span>
+        </footer>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>
