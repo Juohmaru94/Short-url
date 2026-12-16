@@ -1,0 +1,10 @@
+# Environment — contains the Bitly token, never commit it
+.env
+.env.*
+!.env.example
+
+# Netlify local state
+.netlify/
+
+# Dependencies
+node_modules/
